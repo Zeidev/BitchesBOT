@@ -409,7 +409,7 @@ static class TradeRoutes
         var ci = CultureInfo.InvariantCulture;
         var steps = plan.ToList();
         int ferries = steps.Count(RoadMesh.IsFerry);
-        text.AppendLine("# Silkroad R Studio · kervan rotası");
+        text.AppendLine("# BitchesBOT · kervan rotası");
         text.AppendLine("# " + from + " → " + to + " · " + (steps.Count + 1) + " nokta · yürüyüş" + (ferries > 0 ? " + " + ferries +
             " feribot geçişi" : "") + " (teleport yok)");
         text.AppendLine("# Biçim: walk,X,Y,Z");

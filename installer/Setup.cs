@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-// Installer of Silkroad R Studio: one exe that carries the program (resource "app.exe") and its version ("version.txt").
+// Installer of BitchesBOT: one exe that carries the program (resource "app.exe") and its version ("version.txt").
 //   Setup.exe                 installs with a small window (folder, shortcuts, launch)
 //   Setup.exe /S              silent install; /dir=PATH, /nodesktop, /nostartmenu, /start
 //   Uninstall.exe             (copied next to the program) removes it; /S silent, /purge also deletes settings and logs
@@ -25,10 +25,10 @@ sealed class Options
 
 static class Setup
 {
-    internal const string AppName = "Silkroad R Studio";
-    internal const string ExeName = "SilkroadRStudio.exe";
+    internal const string AppName = "BitchesBOT";
+    internal const string ExeName = "BitchesBOT.exe";
     internal const string UninstallName = "Uninstall.exe";
-    const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SilkroadRStudio";
+    const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\BitchesBOT";
 
     [DllImport("user32.dll")]
     static extern bool SetProcessDPIAware();
@@ -150,7 +150,7 @@ static class Setup
 
     internal static string DataFolder
     {
-        get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SilkroadRStudio"); }
+        get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BitchesBOT"); }
     }
 
     internal static string CheckDir(string dir)
@@ -348,7 +348,7 @@ static class Setup
         string selfDir = Path.GetDirectoryName(Path.GetFullPath(self)).TrimEnd('\\');
         if (string.Equals(selfDir, dir, StringComparison.OrdinalIgnoreCase))
         {
-            string copy = Path.Combine(Path.GetTempPath(), "SilkroadRStudio-kaldir-" + Guid.NewGuid().ToString("N") + ".exe");
+            string copy = Path.Combine(Path.GetTempPath(), "BitchesBOT-kaldir-" + Guid.NewGuid().ToString("N") + ".exe");
             File.Copy(self, copy, true);
             string args = "/uninstall /dir \"" + dir + "\"" + (o.Silent ? " /S" : "") + (o.Purge ? " /purge" : "");
             Process.Start(new ProcessStartInfo(copy, args) { UseShellExecute = false });
@@ -388,7 +388,7 @@ static class Setup
         foreach (string leftover in new[] { exe + ".previous.exe", Path.Combine(dir, UninstallName) })
             DeleteQuiet(leftover);
         if (Directory.Exists(dir))
-            foreach (string f in Directory.GetFiles(dir, ".silkroadrstudio-update-*.tmp"))
+            foreach (string f in Directory.GetFiles(dir, ".bitchesbot-update-*.tmp"))
                 DeleteQuiet(f);
         DeleteQuiet(DesktopLink);
         DeleteQuiet(Path.Combine(MenuFolder, AppName + ".lnk"));
@@ -424,7 +424,7 @@ static class Setup
     {
         try
         {
-            if (!Path.GetFileName(self).StartsWith("SilkroadRStudio-kaldir-", StringComparison.OrdinalIgnoreCase))
+            if (!Path.GetFileName(self).StartsWith("BitchesBOT-kaldir-", StringComparison.OrdinalIgnoreCase))
                 return;
             Process.Start(new ProcessStartInfo("cmd.exe", "/c ping 127.0.0.1 -n 3 >nul & del /f /q \"" + self + "\"") { CreateNoWindow = true,
                 UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden });

@@ -15,7 +15,7 @@ tools/nav-research/
 
 # Secrets and personal settings: never commit
 updates-private-key.xml
-NewEraKeys/
+BitchesBOTKeys/
 *.pfx
 *.snk
 settings.json

@@ -22,12 +22,12 @@ static class Ui
     internal static readonly Color TextMuted = Color.FromArgb(204, 184, 154);
 
     // The stone palette (MSRO BOT style): a dark stone-grey page, group boxes one step lighter, thin bronze frames, near-black fields.
-    internal static readonly Color Back = Color.FromArgb(27, 28, 28);
-    internal static readonly Color Stone = Color.FromArgb(36, 37, 36);
-    internal static readonly Color Card = Color.FromArgb(45, 46, 42);
-    internal static readonly Color SurfaceAlt = Color.FromArgb(56, 57, 48);
-    // Inputs and lists sit sunk into the panel: almost black.
-    internal static readonly Color Field = Color.FromArgb(16, 17, 20);
+    internal static readonly Color Back = Color.FromArgb(24, 25, 25);
+    internal static readonly Color Stone = Color.FromArgb(34, 35, 34);
+    internal static readonly Color Card = Color.FromArgb(44, 45, 41);
+    internal static readonly Color SurfaceAlt = Color.FromArgb(57, 58, 49);
+    // Inputs and lists sit sunk into the panel: almost black, a breath above the frame so the fields read as recessed rather than as holes.
+    internal static readonly Color Field = Color.FromArgb(18, 19, 22);
     internal static readonly Color Bronze = Color.FromArgb(110, 94, 56);
     internal static readonly Color BorderStrong = Color.FromArgb(150, 128, 72);
     internal static readonly Color Divider = Color.FromArgb(64, 62, 52);
@@ -70,8 +70,9 @@ static class Ui
     internal static Color Accent = accents[0];
     internal static Color AccentHover, AccentPressed, AccentTint, AccentTintStrong;
 
-    // Spacing (4 px grid)
-    internal const int Gap = 6, Pad = 10, Radius = 2, ControlHeight = 26;
+    // Spacing (4 px grid). Corners are rounded: cards and buttons 6, small marks and boxes 4, the wide plates 10. A taller control
+    // gives the fields and buttons room to breathe without the text touching the frame.
+    internal const int Gap = 8, Pad = 12, Radius = 6, RadiusSmall = 4, RadiusLarge = 10, ControlHeight = 28;
 
     // Typography: Constantia (a humanist serif that ships with Windows) for titles, Segoe UI for text, Consolas for the log and numbers,
     // Segoe MDL2 Assets for icons. Georgia stands in when Constantia is missing.
@@ -79,10 +80,10 @@ static class Ui
     internal static readonly Font Body = new Font("Segoe UI", 9f);
     internal static readonly Font BodyBold = new Font("Segoe UI Semibold", 9f);
     internal static readonly Font Heading = new Font("Segoe UI Semibold", 9f);
-    internal static readonly Font Title = new Font(serif, 13f, FontStyle.Bold);
-    internal static readonly Font PageTitle = new Font("Segoe UI Semibold", 15f);
-    internal static readonly Font GroupLabel = new Font("Segoe UI", 7.5f);
-    internal static readonly Font Small = new Font("Segoe UI", 8.25f);
+    internal static readonly Font Title = new Font(serif, 14f, FontStyle.Bold);
+    internal static readonly Font PageTitle = new Font("Segoe UI Semibold", 16f);
+    internal static readonly Font GroupLabel = new Font("Segoe UI", 8f);
+    internal static readonly Font Small = new Font("Segoe UI", 8.5f);
     internal static readonly Font Mono = new Font("Consolas", 9f);
 
     static bool FontExists(string name)
@@ -299,8 +300,8 @@ static class Ui
         g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
         g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
         g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        g.ColumnHeadersHeight = 34;
-        g.RowTemplate.Height = 30;
+        g.ColumnHeadersHeight = 36;
+        g.RowTemplate.Height = 32;
         g.DefaultCellStyle.BackColor = Field;
         g.DefaultCellStyle.ForeColor = Text;
         g.DefaultCellStyle.Font = Body;

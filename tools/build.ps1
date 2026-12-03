@@ -1,4 +1,4 @@
-﻿param([string]$Out = 'build/SilkroadRStudio.exe')
+﻿param([string]$Out = 'build/BitchesBOT.exe')
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)

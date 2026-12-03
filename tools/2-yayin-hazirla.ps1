@@ -3,7 +3,7 @@
 param(
  [Parameter(Mandatory=$true)][string]$Version,
  [Parameter(Mandatory=$true)][string]$Repo,
- [string]$KeyDir=(Join-Path $env:USERPROFILE 'NewEraKeys')
+ [string]$KeyDir=(Join-Path $env:USERPROFILE 'BitchesBOTKeys')
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
@@ -20,15 +20,15 @@ $text=[regex]::Replace($text,'AssemblyFileVersion\("[^"]+"\)',"AssemblyFileVersi
 [IO.File]::WriteAllText($ai,$text,(New-Object Text.UTF8Encoding($true)))
 # derleme
 $rel=Join-Path $root 'release'; New-Item -ItemType Directory -Force $rel | Out-Null
-$exe=Join-Path $rel 'SilkroadRStudio.exe'
+$exe=Join-Path $rel 'BitchesBOT.exe'
 & (Join-Path $root 'tools\build.ps1') -Out $exe | Select-Object -Last 1
 if(!(Test-Path $exe)){throw 'Derleme başarısız.'}
 # manifest
 $tag="v$Version"
-$url="https://github.com/$Repo/releases/download/$tag/SilkroadRStudio.exe"
+$url="https://github.com/$Repo/releases/download/$tag/BitchesBOT.exe"
 $hash=(Get-FileHash $exe -Algorithm SHA256).Hash.ToUpperInvariant()
 $size=(Get-Item $exe).Length
-$product='SilkroadRStudio'
+$product='BitchesBOT'
 $canon=[Text.Encoding]::UTF8.GetBytes("$product`n$Version`n$url`n$hash`n$size`n")
 $rsa=New-Object Security.Cryptography.RSACryptoServiceProvider
 $rsa.FromXmlString([IO.File]::ReadAllText($priv))
@@ -42,5 +42,5 @@ $manifest=[ordered]@{Product=$product;Version=$Version;Url=$url;Sha256=$hash;Siz
 Write-Output ""
 Write-Output "Hazır: $rel"
 Write-Output "GitHub'da yeni Release oluştur: etiket (tag) = $tag"
-Write-Output "Şu iki dosyayı Release'e yükle: SilkroadRStudio.exe ve manifest.json"
+Write-Output "Şu iki dosyayı Release'e yükle: BitchesBOT.exe ve manifest.json"
 Write-Output "Uygulamadaki güncelleme adresi: https://github.com/$Repo/releases/latest/download/manifest.json"

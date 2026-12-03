@@ -35,11 +35,26 @@ sealed class StagedUpdate
 
 static class UpdateTrust
 {
-    internal const string Product = "SilkroadRStudio";
-    internal const string DefaultManifestUrl = "https://github.com/RStudioForSilkroad/RStudioForSilkroad-Bot/releases/latest/download/manifest.json";
-    // Releases of the original author were signed with a different key; settings that still point there are migrated.
-    internal const string LegacyManifestUrl = "https://github.com/by-rikimaru/NewEra/releases/latest/download/manifest.json";
+    internal const string Product = "BitchesBOT";
+    internal const string DefaultManifestUrl = "https://github.com/Zeidev/BitchesBOT/releases/latest/download/manifest.json";
+    // Update addresses of earlier names and of the original author. A saved setting that still points at one of these is
+    // moved to the default address on load; a hand-typed address is left alone.
+    internal static readonly string[] LegacyManifestUrls =
+    {
+        "https://github.com/RStudioForSilkroad/RStudioForSilkroad-Bot/releases/latest/download/manifest.json",
+        "https://github.com/by-rikimaru/NewEra/releases/latest/download/manifest.json"
+    };
     internal const long MaxExeSize = 150 * 1024 * 1024;
+
+    internal static string MigrateUrl(string url)
+    {
+        if (string.IsNullOrWhiteSpace(url))
+            return DefaultManifestUrl;
+        foreach (string legacy in LegacyManifestUrls)
+            if (string.Equals(url, legacy, StringComparison.OrdinalIgnoreCase))
+                return DefaultManifestUrl;
+        return url;
+    }
 
     internal static string EmbeddedPublicKey()
     {
@@ -140,7 +155,7 @@ static class UpdateService
             request.Timeout = 15000;
             request.ReadWriteTimeout = 20000;
             request.AllowAutoRedirect = false;
-            request.UserAgent = "SilkroadRStudio/" + UpdateTrust.CurrentVersion;
+            request.UserAgent = "BitchesBOT/" + UpdateTrust.CurrentVersion;
             var response = (HttpWebResponse)request.GetResponse();
             int code = (int)response.StatusCode;
             if (code >= 300 && code < 400)
@@ -282,7 +297,7 @@ static class UpdateService
             parentExited = true;
             if (UpdateTrust.Hash(target) != UpdateTrust.Hash(Assembly.GetExecutingAssembly().Location))
                 throw new IOException("Hedef dosya bu uygulamayla eşleşmiyor; değiştirilmedi.");
-            temp = Path.Combine(Path.GetDirectoryName(target), ".silkroadrstudio-update-" + Guid.NewGuid().ToString("N") +
+            temp = Path.Combine(Path.GetDirectoryName(target), ".bitchesbot-update-" + Guid.NewGuid().ToString("N") +
                 ".tmp");
             backup = target + ".previous.exe";
             File.Copy(job.StagedExe, temp, false);

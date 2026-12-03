@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -110,7 +111,7 @@ sealed partial class MemorySelectV3Form
         buttons.Controls.Add(showButton, 1, 2);
         bottomPanel.Controls.Add(liveLog);
         bottomPanel.Controls.Add(buttons);
-        liveLog.Text = "Silkroad R Studio " + Application.ProductVersion + " · hazır." + Environment.NewLine;
+        liveLog.Text = "BitchesBOT " + Application.ProductVersion + " · hazır." + Environment.NewLine;
 
         // Status strip under it: the connection line and the current status.
         statusStrip = new StonePanel { Dock = DockStyle.Bottom, Height = 28 };
@@ -231,10 +232,19 @@ sealed partial class MemorySelectV3Form
             var button = new Rectangle(row.X + 2, row.Y + 1, row.Width - 6, NavRow - 4);
             Color fill = selected ? Ui.NavOn : hover ? Ui.SurfaceAlt : Ui.Stone;
             Color edge = selected ? Ui.NavOnEdge : hover ? Ui.BorderStrong : Ui.Mix(Ui.Divider, Ui.Bronze, 0.5f);
-            using (var brush = new SolidBrush(fill))
-                g.FillRectangle(brush, button);
-            using (var pen = new Pen(edge))
-                g.DrawRectangle(pen, button.X, button.Y, button.Width - 1, button.Height - 1);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            using (var path = Ui.RoundRect(button, Ui.RadiusSmall))
+            {
+                using (var brush = new SolidBrush(fill))
+                    g.FillPath(brush, path);
+                using (var pen = new Pen(edge))
+                    g.DrawPath(pen, path);
+            }
+            // The chosen page also carries an accent bar at its left edge, so it reads the same way the tab strip underlines it.
+            if (selected)
+                using (var path = Ui.RoundRect(new Rectangle(button.X, button.Y + 4, 3, button.Height - 8), 1))
+                    using (var bar = new SolidBrush(Ui.Accent))
+                        g.FillPath(bar, path);
             Color ink = selected ? Ui.Gold : hover ? Ui.Ink : Ui.TextSecondary;
             TextRenderer.DrawText(g, (e.Index + 1).ToString("00"), Ui.GroupLabel, new Rectangle(button.X + 6, button.Y, 18, button.Height),
                 selected ? Ui.Mix(Ui.Gold, Ui.NavOn, 0.35f) : Ui.InkMuted, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);

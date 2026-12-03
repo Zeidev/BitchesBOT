@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 
-[assembly: AssemblyTitle("Silkroad R Studio")]
-[assembly: AssemblyProduct("SilkroadRStudio")]
-[assembly: AssemblyCompany("Silkroad R Studio")]
+[assembly: AssemblyTitle("BitchesBOT")]
+[assembly: AssemblyProduct("BitchesBOT")]
+[assembly: AssemblyCompany("BitchesBOT")]
 [assembly: AssemblyVersion("3.14.1.0")]
 [assembly: AssemblyFileVersion("3.14.1.0")]

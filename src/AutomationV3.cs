@@ -507,8 +507,8 @@ sealed class V3Settings
     {
         get
         {
-            return Path.Combine(AppPaths.DataRoot, Environment.GetEnvironmentVariable("SRSTUDIO_ACCOUNT") == "1" ? "Account1" :
-                Environment.GetEnvironmentVariable("SRSTUDIO_ACCOUNT") == "2" ? "Account2" : "");
+            return Path.Combine(AppPaths.DataRoot, Environment.GetEnvironmentVariable("BBOT_ACCOUNT") == "1" ? "Account1" :
+                Environment.GetEnvironmentVariable("BBOT_ACCOUNT") == "2" ? "Account2" : "");
         }
     }
 
@@ -524,8 +524,7 @@ sealed class V3Settings
         try
         {
             var loaded = new JavaScriptSerializer().Deserialize<V3Settings>(File.ReadAllText(PathName, Encoding.UTF8)) ?? new V3Settings();
-            if (string.Equals(loaded.UpdateManifestUrl, UpdateTrust.LegacyManifestUrl, StringComparison.OrdinalIgnoreCase))
-                loaded.UpdateManifestUrl = UpdateTrust.DefaultManifestUrl;
+            loaded.UpdateManifestUrl = UpdateTrust.MigrateUrl(loaded.UpdateManifestUrl);
             return loaded;
         }
         catch

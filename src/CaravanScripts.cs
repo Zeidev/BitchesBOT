@@ -121,7 +121,7 @@ static class CaravanScripts
     internal static string Text(CaravanScript script)
     {
         var text = new StringBuilder();
-        text.AppendLine("# Silkroad R Studio · kervan rotası");
+        text.AppendLine("# BitchesBOT · kervan rotası");
         text.AppendLine("# " + script.From + " → " + script.To + " · " + WalkPoints(script) + " nokta · " + Ferries(script) + " feribot geçişi · kaynak: phBot kervan scripti " +
             script.Source);
         text.AppendLine("# Biçim: walk,X,Y,Z · teleport,NPC,NPC · wait,ms");

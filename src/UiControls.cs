@@ -147,8 +147,21 @@ static class Fancy
         var r = new Rectangle(1, 1, b.Width - 3, b.Height - 3);
         using (var path = Ui.RoundRect(r, Ui.Radius))
         {
-            using (var brush = new SolidBrush(fill))
-                g.FillPath(brush, path);
+            if (s.Kind == ButtonKind.Ghost || !b.Enabled)
+            {
+                using (var brush = new SolidBrush(fill))
+                    g.FillPath(brush, path);
+            }
+            else
+            {
+                // A shallow vertical gradient: the plate catches the light along its top edge and settles a shade darker at the foot, so a
+                // flat button reads as a raised key rather than a painted rectangle. A one-pixel gloss line sits under the top edge.
+                using (var brush = new LinearGradientBrush(new Rectangle(r.X, r.Y, r.Width, r.Height + 1), Ui.Mix(fill, Color.White, 0.08f),
+                    Ui.Mix(fill, Color.Black, 0.11f), 90f))
+                    g.FillPath(brush, path);
+                using (var gloss = new Pen(Color.FromArgb(38, 255, 255, 255)))
+                    g.DrawLine(gloss, r.X + Ui.Radius, r.Y + 1, r.Right - Ui.Radius, r.Y + 1);
+            }
             using (var pen = new Pen(border, 1f))
                 g.DrawPath(pen, path);
         }
@@ -203,11 +216,14 @@ static class Fancy
         g.SmoothingMode = SmoothingMode.AntiAlias;
         var box = new Rectangle(1, Math.Max(1, (c.Height - 14) / 2), 14, 14);
         bool on = c.Checked, enabled = c.Enabled;
-        using (var fill = new SolidBrush(enabled ? Ui.Field : Ui.Card))
-            g.FillRectangle(fill, box);
         Color edge = !enabled ? Ui.Divider : on ? Ui.Accent : over ? Ui.Mix(Ui.BorderStrong, Ui.Accent, 0.5f) : Ui.BorderStrong;
-        using (var pen = new Pen(edge, 1f))
-            g.DrawRectangle(pen, box.X, box.Y, box.Width - 1, box.Height - 1);
+        using (var path = Ui.RoundRect(box, Ui.RadiusSmall))
+        {
+            using (var fill = new SolidBrush(enabled ? Ui.Field : Ui.Card))
+                g.FillPath(fill, path);
+            using (var pen = new Pen(edge, 1f))
+                g.DrawPath(pen, path);
+        }
         if (on)
             Ui.DrawTick(g, Rectangle.Inflate(box, -1, -1), enabled ? Ui.Accent : Ui.TextDisabled);
         if (c.Focused)
@@ -289,8 +305,6 @@ sealed class CardBox : Panel
         var frame = new Rectangle(0, 8, Width - 1, Height - 9);
         if (frame.Width < 20 || frame.Height < 12)
             return;
-        using (var fill = new SolidBrush(Ui.Card))
-            g.FillRectangle(fill, frame);
         const TextFormatFlags flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix |
             TextFormatFlags.SingleLine;
         string text = title ?? "";
@@ -298,15 +312,17 @@ sealed class CardBox : Panel
         int titleWidth = Math.Min(max, TextRenderer.MeasureText(text, Ui.Heading, new Size(2000, TitleHeight), flags).Width);
         int badgeWidth = string.IsNullOrEmpty(badge) ? 0 : TextRenderer.MeasureText(badge, Ui.Heading, new Size(2000, TitleHeight), flags).Width + 8;
         int label = Ui.Pad - 4, gap = titleWidth + badgeWidth + 12;
-        // the frame, broken where the title sits
-        using (var pen = new Pen(Ui.Bronze))
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        // A rounded card: the frame is one closed path, and the title sits in a break cut out of its top line.
+        using (var path = Ui.RoundRect(frame, Ui.Radius))
         {
-            g.DrawLine(pen, frame.X, frame.Y, label, frame.Y);
-            g.DrawLine(pen, label + gap, frame.Y, frame.Right, frame.Y);
-            g.DrawLine(pen, frame.X, frame.Y, frame.X, frame.Bottom);
-            g.DrawLine(pen, frame.Right, frame.Y, frame.Right, frame.Bottom);
-            g.DrawLine(pen, frame.X, frame.Bottom, frame.Right, frame.Bottom);
+            using (var fill = new SolidBrush(Ui.Card))
+                g.FillPath(fill, path);
+            using (var pen = new Pen(Ui.Bronze))
+                g.DrawPath(pen, path);
         }
+        using (var cut = new SolidBrush(Parent == null ? Ui.Stone : Parent.BackColor))
+            g.FillRectangle(cut, label, frame.Y - 2, gap, 5);
         TextRenderer.DrawText(g, text, Ui.Heading, new Rectangle(label + 6, 0, titleWidth, TitleHeight), Ui.Gold, flags | TextFormatFlags.EndEllipsis);
         if (badgeWidth > 0)
             TextRenderer.DrawText(g, badge, Ui.Heading, new Rectangle(label + 6 + titleWidth + 8, 0, badgeWidth, TitleHeight), Ui.Accent, flags);
@@ -370,7 +386,7 @@ sealed class TabStrip : Control
         int x = 8;
         foreach (TabPage page in target.TabPages)
         {
-            int w = TextRenderer.MeasureText(page.Text, Ui.BodyBold).Width + 32;
+            int w = TextRenderer.MeasureText(page.Text, Ui.BodyBold).Width + 34;
             list.Add(new Rectangle(x, 0, w, Height - 1));
             x += w + 2;
         }
@@ -444,14 +460,17 @@ sealed class TabStrip : Control
         {
             bool selected = i == target.SelectedIndex;
             var r = rects[i];
+            g.SmoothingMode = SmoothingMode.AntiAlias;
             if (!selected && i == hover)
-                using (var tint = new SolidBrush(Ui.AccentTint))
-                    g.FillRectangle(tint, r.X, 4, r.Width, r.Height - 4);
+                using (var path = Ui.RoundRect(new Rectangle(r.X, 5, r.Width - 1, r.Height - 8), Ui.RadiusSmall))
+                    using (var tint = new SolidBrush(Ui.AccentTint))
+                        g.FillPath(tint, path);
             TextRenderer.DrawText(g, target.TabPages[i].Text, selected ? Ui.BodyBold : Ui.Body, r, selected ? Ui.Gold : Ui.TextSecondary,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
             if (selected)
-                using (var bar = new SolidBrush(Ui.Accent))
-                    g.FillRectangle(bar, r.X, Height - 4, r.Width, 3);
+                using (var path = Ui.RoundRect(new Rectangle(r.X + 2, Height - 4, r.Width - 4, 3), 1))
+                    using (var bar = new SolidBrush(Ui.Accent))
+                        g.FillPath(bar, path);
             if (selected && Focused)
                 using (var pen = new Pen(Ui.Accent) { DashStyle = DashStyle.Dot })
                     g.DrawRectangle(pen, r.X + 2, 6, r.Width - 5, r.Height - 12);
@@ -498,13 +517,17 @@ sealed class ChipBox : CheckBox
             line = Ui.Divider;
             ink = Ui.TextDisabled;
         }
-        using (var brush = new SolidBrush(fill))
-            e.Graphics.FillRectangle(brush, rect);
-        using (var pen = new Pen(line))
-            e.Graphics.DrawRectangle(pen, rect);
+        using (var path = Ui.RoundRect(rect, Ui.Radius))
+        {
+            using (var brush = new SolidBrush(fill))
+                e.Graphics.FillPath(brush, path);
+            using (var pen = new Pen(line))
+                e.Graphics.DrawPath(pen, path);
+        }
         var box = new Rectangle(9, (Height - 14) / 2, 14, 14);
-        using (var pen = new Pen(Checked ? Ui.Accent : Ui.BorderStrong))
-            e.Graphics.DrawRectangle(pen, box.X, box.Y, box.Width - 1, box.Height - 1);
+        using (var path = Ui.RoundRect(box, Ui.RadiusSmall))
+            using (var pen = new Pen(Checked ? Ui.Accent : Ui.BorderStrong))
+                e.Graphics.DrawPath(pen, path);
         if (Checked)
             Ui.DrawTick(e.Graphics, Rectangle.Inflate(box, -1, -1), Enabled ? Ui.Accent : Ui.TextDisabled);
         if (Focused && ShowFocusCues)

@@ -1,6 +1,6 @@
 ﻿# 1) Güncelleme imza anahtarını bir kez üretir.
 # Özel anahtar KeyDir içinde kalır (pakete/GitHub'a ASLA koyma). Genel anahtar projeye yazılır.
-param([string]$KeyDir=(Join-Path $env:USERPROFILE 'NewEraKeys'))
+param([string]$KeyDir=(Join-Path $env:USERPROFILE 'BitchesBOTKeys'))
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $priv=Join-Path $KeyDir 'updates-private-key.xml'

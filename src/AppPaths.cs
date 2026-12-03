@@ -4,12 +4,17 @@ using System.IO;
 // Where the program keeps its per-user data (settings, learned paths, phBot route exports).
 static class AppPaths
 {
-    internal const string AppName = "Silkroad R Studio";
+    internal const string AppName = "BitchesBOT";
 
     static readonly string localData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-    static readonly string root = Path.Combine(localData, "SilkroadRStudio");
-    // Folder used before the program was renamed; copied once on first start so settings are not lost.
-    static readonly string legacyRoot = Path.Combine(localData, "Rikimaru", "MemorySelectV3");
+    static readonly string root = Path.Combine(localData, "BitchesBOT");
+    // Folders used by earlier names, newest first. The first one that exists is copied once on first start, so the settings,
+    // the learned paths and the saved NPC positions survive every rename.
+    static readonly string[] legacyRoots =
+    {
+        Path.Combine(localData, "SilkroadRStudio"),
+        Path.Combine(localData, "Rikimaru", "MemorySelectV3")
+    };
     static bool migrationChecked;
 
     internal static string DataRoot
@@ -28,8 +33,15 @@ static class AppPaths
         migrationChecked = true;
         try
         {
-            if (!Directory.Exists(root) && Directory.Exists(legacyRoot))
-                CopyDirectory(legacyRoot, root);
+            if (Directory.Exists(root))
+                return;
+            foreach (string legacy in legacyRoots)
+            {
+                if (!Directory.Exists(legacy))
+                    continue;
+                CopyDirectory(legacy, root);
+                return;
+            }
         }
         catch (IOException)
         {

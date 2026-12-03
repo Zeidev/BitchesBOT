@@ -3,11 +3,11 @@
 # Embedded resources: source path -> resource name used by the program.
 function Get-ResourceMap {
     $map = [ordered]@{
-        'assets/SilkroadRStudio.ico'                         = 'Silkroad.ico'
+        'assets/BitchesBOT.ico'                         = 'BitchesBOT.ico'
         'assets/Explorer-Harita-Sade.jpg'             = 'explorer-52.jpg'
         'assets/Dunya-Haritasi.jpg'                   = 'world-map.jpg'
         'assets/Dunya-Oyun-Haritasi.jpg'              = 'world-map-game.jpg'
-        'assets/NewEra-Kullanim-Kilavuzu.pdf'         = 'manual.pdf'
+        'assets/BitchesBOT-Kullanim-Kilavuzu.pdf'         = 'manual.pdf'
         'data/monster-names.tsv'                      = 'monster-names.tsv'
         'data/grim-locations.json'                    = 'grim-locations.json'
         'data/town-regions.json'                      = 'town-regions.json'
@@ -63,7 +63,7 @@ function Invoke-Csc {
         "/out:$Out", "/main:$Main",
         '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
         '/reference:System.Core.dll', '/reference:System.Web.Extensions.dll',
-        '/win32icon:assets/SilkroadRStudio.ico'
+        '/win32icon:assets/BitchesBOT.ico'
     )
     $resources = Get-ResourceMap
     foreach ($path in $resources.Keys) {

@@ -1,10 +1,10 @@
 # phBot ile karşılaştırma (3.13.0.0)
 
-Kaynak: [phBot Guide](https://guide.phbot.org/phbot) (31 sayfa okundu). phBot sunucuya paket enjekte eden, istemcisiz çalışabilen bir bottur; Silkroad R Studio oyunun belleğini okur ve istemcinin kendi işlevlerini çağırır. Bu yüzden paket tabanlı sayfalar (parti, lonca, takas, simya) alınmadı; belleğin gösterebildiği ve istemci işleviyle yapılabilen her şey phBot düzenine taşındı.
+Kaynak: [phBot Guide](https://guide.phbot.org/phbot) (31 sayfa okundu). phBot sunucuya paket enjekte eden, istemcisiz çalışabilen bir bottur; BitchesBOT oyunun belleğini okur ve istemcinin kendi işlevlerini çağırır. Bu yüzden paket tabanlı sayfalar (parti, lonca, takas, simya) alınmadı; belleğin gösterebildiği ve istemci işleviyle yapılabilen her şey phBot düzenine taşındı.
 
 ## Arayüz düzeni
 
-| phBot | Silkroad R Studio |
+| phBot | BitchesBOT |
 |---|---|
 | Solda ikonlu dikey sayfa listesi | Solda ikonlu sayfa listesi (üstünde oyun seçici) |
 | Sayfa içinde üst alt-sekmeler (Attack / Buffs / Party ...) | Aynı: Saldırı, Koruma, Av Alanı, İstatistik, Envanter, Bildirimler alt-sekmelidir |

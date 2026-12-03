@@ -1335,7 +1335,7 @@ sealed partial class MemorySelectV3Form : Form
     // Asked when the user closes the window; the updater and the unit checks skip it.
     internal static bool SkipClosePrompt;
     internal static Func<IWin32Window, bool, bool> CloseConfirm = (owner, running) => ConfirmDialog.Ask(owner, "Uygulama kapatılsın mı?",
-        running ? "Otomasyon çalışıyor. Kapatırsanız karakter bulunduğu yerde durur ve işlem yarıda kalır." : "Silkroad R Studio kapatılacak. Ayarlarınız kaydedilir.",
+        running ? "Otomasyon çalışıyor. Kapatırsanız karakter bulunduğu yerde durur ve işlem yarıda kalır." : "BitchesBOT kapatılacak. Ayarlarınız kaydedilir.",
         "Kapat", "Vazgeç", running);
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -1442,16 +1442,16 @@ sealed partial class MemorySelectV3Form : Form
             StabilityLog.InstallExceptionHooks();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            string slot = Environment.GetEnvironmentVariable("SRSTUDIO_ACCOUNT");
+            string slot = Environment.GetEnvironmentVariable("BBOT_ACCOUNT");
             bool unique;
-            using (var instance = new System.Threading.Mutex(false, "Local\\SilkroadRStudioAccount_" + (slot ?? "Main"), out unique))
+            using (var instance = new System.Threading.Mutex(false, "Local\\BitchesBOTAccount_" + (slot ?? "Main"), out unique))
             {
                 if (slot != null && !unique)
                 {
                     MessageBox.Show("Bu hesap paneli zaten açık.");
                     return;
                 }
-                StartupSplash splash = args.Length == 0 && Environment.GetEnvironmentVariable("SRSTUDIO_NOSPLASH") != "1" ?
+                StartupSplash splash = args.Length == 0 && Environment.GetEnvironmentVariable("BBOT_NOSPLASH") != "1" ?
                     StartupSplash.Open() : null;
                 MemorySelectV3Form window;
                 try

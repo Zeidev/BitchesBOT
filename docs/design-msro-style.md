@@ -17,11 +17,11 @@ Yalnızca **stil** aktarılır; hiçbir MSRO görseli kopyalanmaz, her şey GDI+
 
 | Rol | Üye | Değer | Kullanım |
 |---|---|---|---|
-| Dış çerçeve | `Ui.Back` | `#1B1C1C` | Sol gezinme, alt çubuklar, günlük |
-| Sayfa taşı | `Ui.Stone` | `#242524` | Sayfa zemini (taş grisi, üstüne ince gradyan + gürültü dokusu) |
-| Grup kutusu | `Ui.Card` | `#2D2E2A` | Grup kutusu / kart dolgusu |
-| Yükseltilmiş | `Ui.SurfaceAlt` | `#383930` | Düğme zemini, üzerine gelinen satır, tablo başlığı |
-| Giriş alanı | `Ui.Field` | `#101114` | TextBox, ComboBox, liste, tablo (neredeyse siyah) |
+| Dış çerçeve | `Ui.Back` | `#181919` | Sol gezinme, alt çubuklar, günlük |
+| Sayfa taşı | `Ui.Stone` | `#222322` | Sayfa zemini (taş grisi, üstüne ince gradyan + gürültü dokusu) |
+| Grup kutusu | `Ui.Card` | `#2C2D29` | Grup kutusu / kart dolgusu |
+| Yükseltilmiş | `Ui.SurfaceAlt` | `#393A31` | Düğme zemini, üzerine gelinen satır, tablo başlığı |
+| Giriş alanı | `Ui.Field` | `#121316` | TextBox, ComboBox, liste, tablo (neredeyse siyah) |
 | Bronz çerçeve | `Ui.Bronze` | `#6E5E38` | Grup kutusu ve gezinme düğmesi çerçevesi (1 px) |
 | Güçlü çerçeve | `Ui.BorderStrong` | `#968048` | Düğme, onay kutusu, odak |
 | Ayraç | `Ui.Divider` | `#403E34` | İnce çizgi |
@@ -37,24 +37,25 @@ Durum renkleri aynı kalır (`Success`, `Danger`, `Jade`, `Warning`). Eski adlar
 
 ## Yazı tipleri
 
-Segoe UI ailesi: `Ui.PageTitle` 15 pt Semibold (sayfa başlığı), `Ui.Heading` 9 pt Semibold (kutu başlığı), `Ui.Body` 9 pt, `Ui.Small` 8,25 pt
-(açıklama, numara, ipucu), `Ui.Mono` Consolas (günlük). Serif (`Ui.Title`) yalnız açılış ekranında kalır.
+Segoe UI ailesi: `Ui.PageTitle` 16 pt Semibold (sayfa başlığı), `Ui.Heading` 9 pt Semibold (kutu başlığı), `Ui.Body` 9 pt, `Ui.Small` 8,5 pt
+(açıklama, numara, ipucu), `Ui.GroupLabel` 8 pt, `Ui.Mono` Consolas (günlük). Serif (`Ui.Title`) 14 pt; yalnız açılış ekranında kalır.
 
 ## Bileşenler
 
-- **Sayfa başlığı** (`RouteHeader`, her sayfanın üstünde, 16 sayfa da devralır): 15 pt altın-krem başlık, altında tek satır soluk açıklama (`RouteHeader.Describe`),
-  sağ uçta karakter/bağlantı satırı (nokta + metin), altında 1 px bronz ayraç. Eski dotted caravan yolu ve eşsiz portresi kalktı.
-- **Gezinme** (`PhShell.BuildNavigation`): sol sütun 216 px; her giriş bordürlü koyu düğme (yükseklik 22, aralık 4), solda küçük numara `01`…`16`, simge, ad. Seçili giriş bronz-altın
-  dolgu (`NavOn`) + açık kenar + krem yazı; üzerine gelince kenar bronz→altın. Gruplar (Başlangıç, Karakter, Av, Yolculuk, Araçlar) küçük soluk büyük-harf etiket + ince çizgi.
-- **Grup kutusu** (`CardBox`): 1 px bronz çerçeve, başlık **çerçeve çizgisinin içine gömülü** (çizgi başlığın arkasında kesilir), altın-krem 9 pt Semibold; isteğe bağlı sayı rozeti
-  (`Badge`, vurgu renginde: `Saldırı 6`). İç boşluk 10 px, üst 20 px.
-- **Giriş**: yerel TextBox/ComboBox/NumericUpDown, `Field` zemin, koyu native çizim; etiket her zaman görünür.
-- **Onay kutusu** (`Fancy.StyleCheck`, ApplyTheme tüm CheckBox'lara uygular): 14 px kare, `Field` dolgu, `BorderStrong` çerçeve, işaretliyken altın çerçeve + altın tik. `ChipBox` aynı dilde
-  geniş kutucuk (işaretliyken `RowFill` dolgu + `RowEdge` çerçeve + tik).
-- **Düğme** (`Fancy`): 2 px köşe, ikincil = koyu zeytin plaka (`SurfaceAlt`) + bronz çerçeve, hover'da çerçeve altına döner; birincil = vurgu dolgusu; Success / Danger / Ghost aynen.
+- **Sayfa başlığı** (`RouteHeader`, her sayfanın üstünde, 16 sayfa da devralır): 16 pt altın-krem başlık, altında tek satır soluk açıklama (`RouteHeader.Describe`),
+  sağ uçta karakter/bağlantı satırı (nokta + metin), altında soldan sağa bronzdan ayraca eriyen 1 px çizgi. Eski dotted caravan yolu ve eşsiz portresi kalktı.
+- **Gezinme** (`PhShell.BuildNavigation`): sol sütun 216 px; her giriş 4 px yuvarlatılmış koyu düğme (yükseklik 22, aralık 4), solda küçük numara `01`…`16`, simge, ad. Seçili giriş bronz-altın
+  dolgu (`NavOn`) + açık kenar + krem yazı + sol kenarında vurgu renginde ince çubuk; üzerine gelince kenar bronz→altın. Gruplar (Başlangıç, Karakter, Av, Yolculuk, Araçlar) küçük soluk büyük-harf etiket + ince çizgi.
+- **Grup kutusu** (`CardBox`): 6 px yuvarlatılmış 1 px bronz çerçeve (tek kapalı yol), başlık **üst çizgide kesilen boşluğa gömülü**, altın-krem 9 pt Semibold; isteğe bağlı sayı rozeti
+  (`Badge`, vurgu renginde: `Saldırı 6`). İç boşluk 12 px, üst 24 px.
+- **Giriş**: yerel TextBox/ComboBox/NumericUpDown, `Field` zemin, koyu native çizim; etiket her zaman görünür. Bilinen sınır: `NumericUpDown` artır/azalt okları Windows'un koyu varyantında
+  çizilmediği için açık kalır; kutu zemini ve yazı koyudur.
+- **Onay kutusu** (`Fancy.StyleCheck`, ApplyTheme tüm CheckBox'lara uygular): 14 px kutu, 4 px yuvarlatılmış köşe, `Field` dolgu, `BorderStrong` çerçeve, işaretliyken altın çerçeve + altın tik. `ChipBox` aynı dilde
+  geniş, yuvarlatılmış kutucuk (işaretliyken `RowFill` dolgu + `RowEdge` çerçeve + tik).
+- **Düğme** (`Fancy`): 6 px köşe, üstten alta çok hafif gradyan + üst kenarın altında 1 px parlaklık çizgisi, ikincil = koyu zeytin plaka (`SurfaceAlt`) + bronz çerçeve, hover'da çerçeve altına döner; birincil = vurgu dolgusu; Success / Danger / Ghost aynen. Yükseklik 28–34 px.
 - **Liste satırı** (`SkillListView`): `RowFill` dolgu + `RowEdge` çerçeve, solda 30 px çerçeveli simge, kalın krem `N. Ad`, altında soluk ayrıntı, sağda ince ▲/▼ okları; seçili satır açık çerçeve.
-- **Alt çubuk** (`statusStrip`, 26 px): solda bağlantı/durum metni, ortada küçük ◆, sağda küçük “Kaydedildi hh:mm” ve sayfalar arası ▲ ▼ okları.
-- **Doku**: dış çerçeve yüzeyleri (`Ui.Stone`/`Back` dolgusu) çok hafif dikey gradyan ve ±3 seviyelik gürültü kutucuğu (`Ui.PaintStone`) ile çizilir; grup kutuları düz.
+- **Alt çubuk** (`statusStrip`, 28 px): solda bağlantı/durum metni, ortada küçük ◆, sağda küçük “Kaydedildi hh:mm” ve sayfalar arası ▲ ▼ okları.
+- **Doku**: dış çerçeve yüzeyleri (`Ui.Stone`/`Back` dolgusu) çok hafif dikey gradyan ve ±3 seviyelik gürültü kutucuğu (`Ui.PaintStone`) ile çizilir; grup kutuları düz dolgulu, yuvarlatılmış çerçevelidir.
 
 ## Sayfa eşlemesi
 

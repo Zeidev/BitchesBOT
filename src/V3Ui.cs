@@ -179,7 +179,7 @@ sealed partial class MemorySelectV3Form : Form
 
     MemorySelectV3Form()
     {
-        using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Silkroad.ico"))
+        using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("BitchesBOT.ico"))
             using (var icon = new Icon(stream))
                 Icon = (Icon)icon.Clone();
         Text = AppPaths.AppName + " " + Application.ProductVersion;

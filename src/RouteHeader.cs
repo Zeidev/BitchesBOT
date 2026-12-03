@@ -81,9 +81,10 @@ sealed class RouteHeader : Control
             TextRenderer.DrawText(g, info, Ui.Small, new Rectangle(right - infoWidth + 14, 8, infoWidth - 14, 20), Ui.TextSecondary, Flags | TextFormatFlags.EndEllipsis);
         }
         int textWidth = Math.Max(60, Width - 24 - infoWidth);
-        TextRenderer.DrawText(g, title, Ui.PageTitle, new Rectangle(4, 4, textWidth, 30), Ui.Gold, Flags | TextFormatFlags.EndEllipsis);
-        TextRenderer.DrawText(g, Describe(title), Ui.Body, new Rectangle(4, 35, Width - 12, 20), Ui.InkMuted, Flags | TextFormatFlags.EndEllipsis);
-        using (var rule = new Pen(Ui.Bronze))
-            g.DrawLine(rule, 0, Height - 3, Width, Height - 3);
+        TextRenderer.DrawText(g, title, Ui.PageTitle, new Rectangle(4, 2, textWidth, 32), Ui.Gold, Flags | TextFormatFlags.EndEllipsis);
+        TextRenderer.DrawText(g, Describe(title), Ui.Body, new Rectangle(4, 34, Width - 12, 22), Ui.InkMuted, Flags | TextFormatFlags.EndEllipsis);
+        // The rule fades from a lit bronze at the left to the plain divider at the right, so the heading does not end on a hard line.
+        using (var rule = new LinearGradientBrush(new Rectangle(0, Height - 3, Math.Max(1, Width), 1), Ui.Mix(Ui.Bronze, Ui.Accent, 0.4f), Ui.Divider, 0f))
+            g.FillRectangle(rule, 0, Height - 3, Width, 1);
     }
 }

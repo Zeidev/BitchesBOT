@@ -1,4 +1,4 @@
-# Silkroad R Studio
+# BitchesBOT
 
 New Era için C# / .NET Framework ile yazılmış bot. SQL veritabanı kullanmaz: ayarlar ve harita tabloları JSON, navigasyon ağı sıkıştırılmış ikili veridir.
 
@@ -6,7 +6,7 @@ New Era için C# / .NET Framework ile yazılmış bot. SQL veritabanı kullanmaz
 
 ## Arayüz
 
-Açık renkli, kartlı bir masaüstü arayüzü. Tasarım kuralları [docs/design-system.md](docs/design-system.md) dosyasındadır.
+Koyu taş panel, kartlı masaüstü arayüzü; tek vurgu rengi altın (seçilebilir). Tasarım kuralları [docs/design-system.md](docs/design-system.md) dosyasındadır.
 
 ![Av / Ayarlar](docs/screenshots/av-ayarlar.png)
 
@@ -18,7 +18,7 @@ Skill'ler yalnız hotbar tuşuna basılarak kullanılır (Saldırı sayfası). B
 
 ## İndirme ve güncelleme
 
-Hazır EXE dosyası [Releases](https://github.com/RStudioForSilkroad/RStudioForSilkroad-Bot/releases/latest) sayfasındadır. `SilkroadRStudio.exe` dosyasını indirip açın.
+Hazır EXE dosyası [Releases](https://github.com/Zeidev/BitchesBOT/releases/latest) sayfasındadır. `BitchesBOT.exe` dosyasını indirip açın.
 
 Program yeni sürümleri kendisi kontrol eder, indirir, imzasını doğrular ve kendini günceller. Güncelleme adresi varsayılan olarak ayarlıdır; "Güncelleme/Kılavuz" sekmesinden değiştirilebilir.
 
@@ -41,7 +41,7 @@ Windows'ta .NET Framework C# derleyicisi (`csc.exe`) kurulu olmalıdır. Python 
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1
 ```
 
-Çıktı: `build\SilkroadRStudio.exe`
+Çıktı: `build\BitchesBOT.exe`
 
 Derleme ayarları (gömülü kaynaklar, derleyici seçenekleri) `tools\common.ps1` içinde tek yerdedir; `build.ps1` ve `run-tests.ps1` bunu paylaşır. `src\` altına eklenen her `.cs` dosyası otomatik derlenir.
 
@@ -55,19 +55,19 @@ Betik kontrol programını derleyip çalıştırır. Sonuç `tests\Test-Sonucu.t
 
 ## Yeni sürüm yayınlama
 
-1. **Bir kez (yapıldı):** `.\tools\1-anahtar-uret.ps1` imza anahtarını üretir. Özel anahtar `%USERPROFILE%\NewEraKeys\updates-private-key.xml` içinde kalır; **yedekleyin ve depoya asla koymayın**. Kaybedilirse mevcut kullanıcılara güncelleme gönderilemez. Betik anahtar zaten varsa üzerine yazmaz.
+1. **Bir kez (yapıldı):** `.\tools\1-anahtar-uret.ps1` imza anahtarını üretir. Özel anahtar `%USERPROFILE%\BitchesBOTKeys\updates-private-key.xml` içinde kalır; **yedekleyin ve depoya asla koymayın**. Kaybedilirse mevcut kullanıcılara güncelleme gönderilemez. Betik anahtar zaten varsa üzerine yazmaz.
 2. **Her sürümde:**
    ```powershell
-   .\tools\2-yayin-hazirla.ps1 -Version 3.4.7.0 -Repo RStudioForSilkroad/RStudioForSilkroad-Bot
+   .\tools\2-yayin-hazirla.ps1 -Version 3.4.7.0 -Repo Zeidev/BitchesBOT
    ```
-   Betik sürüm numarasını ayarlar, derler, imzalar ve `release\` klasörüne `SilkroadRStudio.exe` ile `manifest.json` dosyalarını koyar.
+   Betik sürüm numarasını ayarlar, derler, imzalar ve `release\` klasörüne `BitchesBOT.exe` ile `manifest.json` dosyalarını koyar.
 3. GitHub'da `v3.4.7.0` gibi bir etiketle yeni Release oluşturup bu iki dosyayı yükleyin.
 
-Güncellemeler RSA imzasıyla doğrulanır. Doğrulama genel anahtarı `data\updates-public-key.xml` dosyasındadır ve programa gömülür. Varsayılan güncelleme adresi `UpdateTrust.DefaultManifestUrl` sabitindedir ([src/AutoUpdate.cs](src/AutoUpdate.cs)). Eski yazarın (`by-rikimaru`) sürümleri başka anahtarla imzalıdır; bu programda reddedilir ve eski adrese işaret eden kayıtlı ayarlar açılışta yeni adrese taşınır.
+Güncellemeler RSA imzasıyla doğrulanır. Doğrulama genel anahtarı `data\updates-public-key.xml` dosyasındadır ve programa gömülür. Varsayılan güncelleme adresi `UpdateTrust.DefaultManifestUrl` sabitindedir ([src/AutoUpdate.cs](src/AutoUpdate.cs)). Eski adlara (`by-rikimaru/NewEra`, `RStudioForSilkroad/RStudioForSilkroad-Bot`) işaret eden kayıtlı ayarlar açılışta yeni adrese taşınır (`UpdateTrust.MigrateUrl`); elle yazılmış bir adres olduğu gibi bırakılır.
 
 ## phBot rota eklentisi
 
-`phbot\SilkroadRStudioGrimRoutes.py` dosyasını phBot `Plugins` klasörüne koyun. Canlı rota üretimi phBot içinde oyuna giriş yapılmasını gerektirir.
+`phbot\BitchesBOTGrimRoutes.py` dosyasını phBot `Plugins` klasörüne koyun. Canlı rota üretimi phBot içinde oyuna giriş yapılmasını gerektirir.
 
 ## Bilinen durum
 

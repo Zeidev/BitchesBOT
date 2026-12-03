@@ -15,7 +15,7 @@ static class Startup
     // Every file the program needs is embedded; a build that lost one is reported by name instead of failing somewhere later.
     internal static readonly string[] RequiredResources =
     {
-        "Silkroad.ico", "grim-locations.json", "town-regions.json", "transport-network.json", "return-scrolls.json", "gate-npcs.json", "jangan-pass-road.json", "caravan-scripts.json", "Launcher.frame00.jpg", "Launcher.frame11.jpg", "Launcher.plate.jpg", "Unique.tiger.png", "Unique.shaitan.png", "skill-weapons.json", "weapon-types.json", "skill-timing.json", "reverse-points.json", "explorer-spots.json",
+        "BitchesBOT.ico", "grim-locations.json", "town-regions.json", "transport-network.json", "return-scrolls.json", "gate-npcs.json", "jangan-pass-road.json", "caravan-scripts.json", "Launcher.frame00.jpg", "Launcher.frame11.jpg", "Launcher.plate.jpg", "Unique.tiger.png", "Unique.shaitan.png", "skill-weapons.json", "weapon-types.json", "skill-timing.json", "reverse-points.json", "explorer-spots.json",
         "level-exp.json", "monster-names.tsv", "road-mesh.bin.gz", "road-surface.bin.gz", "updates-public-key.xml", "world-map-game.jpg",
         "world-map.jpg", "explorer-52.jpg"
     };

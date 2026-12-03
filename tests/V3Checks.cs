@@ -1125,12 +1125,12 @@ partial class V3Checks
         var repair = S(true, c);
         repair.MinDurability = 4;
         A(V2Rules.NeedsRepair(repair), "Repair <=4 preserved");
-        string originalAccount = Environment.GetEnvironmentVariable("SRSTUDIO_ACCOUNT");
-        Environment.SetEnvironmentVariable("SRSTUDIO_ACCOUNT", "1");
+        string originalAccount = Environment.GetEnvironmentVariable("BBOT_ACCOUNT");
+        Environment.SetEnvironmentVariable("BBOT_ACCOUNT", "1");
         string profile1 = V3Settings.PathName;
-        Environment.SetEnvironmentVariable("SRSTUDIO_ACCOUNT", "2");
+        Environment.SetEnvironmentVariable("BBOT_ACCOUNT", "2");
         A(profile1 != V3Settings.PathName, "Account settings paths isolated");
-        Environment.SetEnvironmentVariable("SRSTUDIO_ACCOUNT", originalAccount);
+        Environment.SetEnvironmentVariable("BBOT_ACCOUNT", originalAccount);
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         var form = (Form)Activator.CreateInstance(typeof(MemorySelectV3Form), true);
@@ -1611,7 +1611,7 @@ partial class V3Checks
             {
                 Product = UpdateTrust.Product,
                 Version = "3.0.5.0",
-                Url = "https://example.test/SilkroadRStudio.exe",
+                Url = "https://example.test/BitchesBOT.exe",
                 Sha256 = new string('A', 64),
                 Size = 11087360
             };
@@ -1624,8 +1624,14 @@ partial class V3Checks
             embedded.FromXmlString(UpdateTrust.EmbeddedPublicKey());
             A(embedded.KeySize == 3072 && embedded.PublicOnly, "Embedded publisher key is a 3072-bit public key");
         }
-        A(!UpdateTrust.DefaultManifestUrl.Contains("by-rikimaru") && UpdateTrust.DefaultManifestUrl.StartsWith("https://"),
+        A(UpdateTrust.DefaultManifestUrl == "https://github.com/Zeidev/BitchesBOT/releases/latest/download/manifest.json" &&
+            !UpdateTrust.DefaultManifestUrl.Contains("by-rikimaru"),
             "Default update address points to this project, not the original author");
+        A(UpdateTrust.MigrateUrl(UpdateTrust.LegacyManifestUrls[0]) == UpdateTrust.DefaultManifestUrl &&
+            UpdateTrust.MigrateUrl(UpdateTrust.LegacyManifestUrls[1]) == UpdateTrust.DefaultManifestUrl &&
+            UpdateTrust.MigrateUrl("https://example.test/custom.json") == "https://example.test/custom.json" &&
+            UpdateTrust.MigrateUrl("") == UpdateTrust.DefaultManifestUrl,
+            "A saved update address from an earlier name moves to the default address, a hand-typed one is left alone");
         string goodHash = manifest.Sha256;
         manifest.Sha256 = new string('0', 64);
         bool tampered = false;

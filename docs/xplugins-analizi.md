@@ -1,6 +1,6 @@
 # phBot-xPlugins analizi
 
-Kaynak: [JellyBitz/phBot-xPlugins](https://github.com/JellyBitz/phBot-xPlugins) (22 eklenti). Hepsi phBot'un Python eklenti arayüzü için yazılmıştır (`inject_joymax`, `get_npcs`, `get_monsters`, `QtBind`). Depoda lisans dosyası yoktur; bu yüzden kod kopyalanmadı, yalnızca fikirler Silkroad R Studio'nun kendi yapısına (C#, bellek okuma) uyarlandı.
+Kaynak: [JellyBitz/phBot-xPlugins](https://github.com/JellyBitz/phBot-xPlugins) (22 eklenti). Hepsi phBot'un Python eklenti arayüzü için yazılmıştır (`inject_joymax`, `get_npcs`, `get_monsters`, `QtBind`). Depoda lisans dosyası yoktur; bu yüzden kod kopyalanmadı, yalnızca fikirler BitchesBOT'nun kendi yapısına (C#, bellek okuma) uyarlandı.
 
 | Eklenti | Ne yapar | Karar |
 |---|---|---|
