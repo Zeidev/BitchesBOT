@@ -16,7 +16,13 @@ static class ReleaseNotes
     }
 
     // Newest first.
-    internal static readonly Entry[] All = { new Entry { Version = "3.14.1.0", Title = "28 Kasım oyun güncellemesine uyum",
+    internal static readonly Entry[] All = { new Entry { Version = "3.15.0.0", Title = "Arayüz rafine edildi, güncelleme adresi yenilendi",
+        Items = new[] { "Yeni: Arayüz aynı kimlikle (taş panel, bronz-altın) baştan rafine edildi. Kartlar, düğmeler ve kutucuklar yuvarlatılmış köşeli (kart ve düğme 6 px, onay kutusu ve menü pili 4 px); kart çerçevesi tek kapalı yuvarlak yol olarak çizilir ve başlık üst çizgide kesilen boşluğa oturur. İkincil düğmeler üstten alta çok hafif gradyan ve üst kenarın altında 1 px parlaklık çizgisi taşır; düz plaka artık kabartma tuş gibi okunuyor.",
+        "Yeni: Sekme şeridinde üzerine gelinen sekme yuvarlatılmış vurgu tonu, seçili sekme altında yuvarlatılmış 3 px altın çizgi. Sol menüde seçili sayfa yuvarlatılmış bronz-altın plaka ve sol kenarında vurgu renginde ince bir çubuk taşır.",
+        "Değişti: Taş grisi palet bir kademe derinleştirildi (sayfa #222322, kart #2C2D29, giriş kutuları #121316); giriş ve liste alanları panelin içine gömülü görünür. Sayfa başlığı 16 pt, tablo başlığı 36 px ve satır yüksekliği 32 px oldu; düğme yüksekliği 28–34 px. Açılış ekranı değişmedi.",
+        "Değişti: Güncelleme adresi artık https://github.com/Zeidev/BitchesBOT ve yayınlar yeni bir imza anahtarıyla imzalanıyor. Eski depodan indirilmiş sürümler (3.14.1.0 ve öncesi) bu zincire otomatik güncellenemez; yeni sürümü bir kez elle indirmek gerekir. Kayıtlı ayarlarda eski adrese işaret eden güncelleme adresi açılışta yeni adrese taşınır; elle yazılmış bir adres olduğu gibi bırakılır.",
+        "Bilinen sınır: Giriş kutularının artır/azalt okları Windows'un koyu varyantında çizilmediği için açık kalır; kutunun zemini ve yazısı koyudur." } },
+        new Entry { Version = "3.14.1.0", Title = "28 Kasım oyun güncellemesine uyum",
         Items = new[] { "Düzeltme: Oyunun 27 Kasım gecesi gelen güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti; bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün adresleri (gönderme, hareket, Reverse, navigasyon, binek, Grim yazısı) eski modülün kodu eşlenerek bulundu ve doğrulandı; bilinmeyen sürümler eskisi gibi reddedilmeye devam eder." } },
         new Entry { Version = "3.14.0.0", Title = "Skill'ler yalnızca tuşla atılıyor; paketle atma kaldırıldı",
         Items = new[] { "Kaldırıldı: Skill'leri kimlikle (paketle) atma. Bu yöntem oyunun gönderme yolunu botun kendi iş parçacığından çağırdığı için oyunun çökmesine yol açıyordu; hotbar tuşuyla atarken sorun görülmedi. Artık skill'ler yalnızca hotbar tuşuna basılarak atılır, oyun penceresi önde olmalıdır ve arka planda skill atılmaz. Bot oyuna skill paketi göndermez (cast opcode'u izin listesinden çıkarıldı).",
