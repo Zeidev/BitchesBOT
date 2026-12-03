@@ -184,6 +184,9 @@ sealed partial class MemorySelectV3Form
     {
         sidebar = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, DrawMode = DrawMode.OwnerDrawVariable, ItemHeight = NavRow,
             BorderStyle = BorderStyle.None, Font = Ui.Body, BackColor = Ui.Back };
+        // Set before the handle exists so Windows honours it: the list is repainted as a whole picture instead of row by row, which is
+        // what made the entries shimmer while the mouse travelled over them.
+        Ui.DoubleBuffer(sidebar);
         var pages = tabs.TabPages.Cast<TabPage>().ToList();
         foreach (string name in pageOrder)
         {
@@ -262,14 +265,17 @@ sealed partial class MemorySelectV3Form
             int index = sidebar.IndexFromPoint(e.Location);
             if (index != sidebarHover)
             {
+                RepaintNavRows(sidebarHover, index);
                 sidebarHover = index;
-                sidebar.Invalidate();
             }
         };
         sidebar.MouseLeave += delegate
         {
-            sidebarHover = -1;
-            sidebar.Invalidate();
+            if (sidebarHover != -1)
+            {
+                RepaintNavRows(sidebarHover, -1);
+                sidebarHover = -1;
+            }
         };
         sidebar.SelectedItem = tabs.SelectedTab;
         sidebar.SelectedIndexChanged += delegate
@@ -297,6 +303,36 @@ sealed partial class MemorySelectV3Form
         {
             sidebar.SelectedItem = tabs.SelectedTab;
         }
+    }
+
+    // The height of one entry in the page list: NavRow, plus the group heading that the first page of a group carries above it.
+    int NavRowHeight(int index)
+    {
+        bool first;
+        GroupOf(((TabPage)sidebar.Items[index]).Text, out first);
+        return NavRow + (first ? (index == 0 ? NavHead : NavHead + 6) : 0);
+    }
+
+    // Where an entry sits in the list. The list measures itself row by row, so a row's top edge is the sum of the rows above it.
+    Rectangle NavRowRect(int index)
+    {
+        if (sidebar == null || index < 0 || index >= sidebar.Items.Count)
+            return Rectangle.Empty;
+        int top = 0;
+        for (int i = 0; i < index; i++)
+            top += NavRowHeight(i);
+        return new Rectangle(0, top, sidebar.ClientSize.Width, NavRowHeight(index));
+    }
+
+    // Repaints only the entries whose appearance changed. Repainting the whole list on every mouse step is what made it shimmer.
+    void RepaintNavRows(int a, int b)
+    {
+        if (sidebar == null)
+            return;
+        Rectangle ra = NavRowRect(a), rb = NavRowRect(b);
+        Rectangle area = ra.IsEmpty ? rb : rb.IsEmpty ? ra : Rectangle.Union(ra, rb);
+        if (!area.IsEmpty)
+            sidebar.Invalidate(area);
     }
 
     // The footer arrows: the previous or next page of the list.
